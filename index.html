@@ -45,6 +45,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var
 nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 nav a{color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:6px;font-weight:500}
 nav a:hover{color:var(--ink);background:var(--bg)}
+nav a .ext{font-size:.8em;opacity:.6;margin-left:2px}
 nav a[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
 main{padding-block:24px 64px}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.01em}
@@ -248,10 +249,12 @@ body{margin:0;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none
   nav#nav.open a.sec{display:flex;position:fixed;right:12px;width:230px;flex-direction:row;gap:10px;justify-content:flex-start;font-size:.95rem;
     background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.18);padding:8px 12px}
   nav#nav.open a.sec .nav-ic{width:30px}
-  nav#nav.open a.sec:nth-of-type(6){bottom:calc(72px + env(safe-area-inset-bottom,0px) + 156px)}
-  nav#nav.open a.sec:nth-of-type(7){bottom:calc(72px + env(safe-area-inset-bottom,0px) + 104px)}
-  nav#nav.open a.sec:nth-of-type(8){bottom:calc(72px + env(safe-area-inset-bottom,0px) + 52px)}
-  nav#nav.open a.sec:nth-of-type(9){bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  nav#nav.open a.sec:nth-of-type(6){bottom:calc(72px + env(safe-area-inset-bottom,0px) + 260px)}
+  nav#nav.open a.sec:nth-of-type(7){bottom:calc(72px + env(safe-area-inset-bottom,0px) + 208px)}
+  nav#nav.open a.sec:nth-of-type(8){bottom:calc(72px + env(safe-area-inset-bottom,0px) + 156px)}
+  nav#nav.open a.sec:nth-of-type(9){bottom:calc(72px + env(safe-area-inset-bottom,0px) + 104px)}
+  nav#nav.open a.sec:nth-of-type(10){bottom:calc(72px + env(safe-area-inset-bottom,0px) + 52px)}
+  nav#nav.open a.sec:nth-of-type(11){bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   .drawer{width:100%;border-left:0;padding-top:max(18px,env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
   .panel{padding:14px}
 }
@@ -998,6 +1001,7 @@ window.SP_SET_SKIN(k)})();</script>
     <a href="#pruefungen"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg></span><span class="lbl">Prüfungen</span></a>
     <a href="#module"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="lbl">Module</span></a>
     <a href="#termine"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.5"/></svg></span><span class="lbl">Termine</span></a>
+    <a href="https://webmail.bht-berlin.de/" target="_blank" rel="noopener" class="sec" data-ext="mail" title="BHT-Webmail in neuem Tab öffnen"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.5 5h13L21 13v6H3v-6z"/></svg></span><span class="lbl">Posteingang <span class="ext" aria-hidden="true">↗</span></span></a>
     <a href="#gameplan" class="sec"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><span class="lbl">Gameplan</span></a>
     <a href="#plan" class="sec"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h16M4 18h7"/></svg></span><span class="lbl">Semesterplan</span></a>
     <a href="#ideen" class="sec"><span class="nav-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg></span><span class="lbl">Ideen</span></a>
@@ -1581,6 +1585,7 @@ document.addEventListener("click",e=>{
   { const mb=e.target.closest("[data-more]"); const nv=document.getElementById("nav");
     if(mb){const o=nv.classList.toggle("open");mb.setAttribute("aria-expanded",o?"true":"false");return}
     if(nv.classList.contains("open")&&!e.target.closest("#nav a"))nv.classList.remove("open");
+    if(e.target.closest("[data-ext]")){nv.classList.remove("open");const m=nv.querySelector(".more-btn");if(m)m.setAttribute("aria-expanded","false")}
     const dy=e.target.closest("[data-day],[data-dayclose],[data-dayshift],[data-newevday]");
     if(dy){
       if(dy.dataset.day){state.day=dy.dataset.day;if(state.openMod){state.openMod=null;renderDrawer()}render();return}
